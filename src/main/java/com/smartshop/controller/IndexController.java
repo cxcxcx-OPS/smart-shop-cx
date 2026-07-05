@@ -39,10 +39,9 @@ public class IndexController {
     @GetMapping("/welcome")
     public String welcome(Model model) {
         model.addAttribute("productCount", productService.listAllWithCategory().size());
-        model.addAttribute("pendingOrderCount", orderMapper.countPending());
+        model.addAttribute("orderCount", orderMapper.countAll());
         model.addAttribute("userCount", userMapper.countActiveUsers());
         model.addAttribute("reviewCount", reviewMapper.countAll());
-        model.addAttribute("recentOrders", orderMapper.findRecent5());
         return "welcome";
     }
 

@@ -24,10 +24,8 @@ public class SecurityConfig {
                 .requestMatchers("/login", "/register", "/welcome", "/denied", "/info", "/info/**").permitAll()
                 .requestMatchers("/shop", "/checkout", "/order/my", "/order/detail/**", "/order/create", "/order/confirmReceipt", "/order/return/**", "/order/returnRequest", "/review/add").authenticated()
                 .requestMatchers("/user/manage", "/user/toggleActive", "/user/delete").hasRole("admin")
-                .requestMatchers("/order/manage", "/order/updateStatus", "/order/handleReturn").hasRole("admin")
                 .requestMatchers("/category/add", "/category/edit/**", "/category/delete/**").hasRole("admin")
                 .requestMatchers("/product/add", "/product/edit/**", "/product/delete/**").hasRole("admin")
-                .requestMatchers("/review/manage", "/review/delete/**").hasRole("admin")
                 .requestMatchers("/", "/index").hasRole("admin")
                 .anyRequest().authenticated()
         );

@@ -3,517 +3,506 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WZZ严选 - 品质好物</title>
+<title>CX百货商城 - 品质好物</title>
 <style>
 /* ============================================
-   WZZ 设计体系 — 冷色极简
+   JD Style — CX百货
    ============================================ */
 :root {
-  --accent:       #2c3e50;
-  --accent-hover: #1a252f;
-  --accent-bg:    #edf2f7;
-  --bg:           #f8f9fa;
-  --surface:      #ffffff;
-  --text:         #1e293b;
-  --text-sub:     #64748b;
-  --text-light:   #94a3b8;
-  --line:         #e2e8f0;
-  --shadow-sm:    0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md:    0 4px 12px rgba(0,0,0,0.06);
-  --shadow-lg:    0 8px 24px rgba(0,0,0,0.08);
-  --radius:       8px;
-  --radius-lg:    12px;
-  --font:         "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --jd-red:       #e4393c;
+  --jd-red-hover: #c1272d;
+  --jd-bg:        #f5f5f5;
+  --jd-white:     #ffffff;
+  --jd-text:      #333333;
+  --jd-text-sub:  #666666;
+  --jd-text-light:#999999;
+  --jd-line:      #eeeeee;
+  --jd-price:     #e4393c;
+  --jd-tag-bg:    #e4393c;
+  --jd-font:      "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-font-smoothing: antialiased; }
 body {
-  font-family: var(--font); font-size: 14px; font-weight: 400;
-  color: var(--text); background: var(--bg); min-height: 100vh;
-  display: flex; flex-direction: column; line-height: 1.5;
+  font-family: var(--jd-font); font-size: 12px;
+  color: var(--jd-text); background: var(--jd-bg); min-height: 100vh;
+  display: flex; flex-direction: column;
 }
 a { text-decoration: none; color: inherit; }
 img { display: block; max-width: 100%; }
 
-/* ---- Animations ---- */
-@keyframes upIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ---- Top Bar ---- */
+.top-bar {
+  background: #fafafa; border-bottom: 1px solid var(--jd-line);
+  font-size: 12px; color: var(--jd-text-sub);
 }
-@keyframes upSoft {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+.top-bar-inner {
+  max-width: 1210px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 32px; padding: 0 15px;
 }
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-10px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideRight {
-  from { opacity: 0; transform: translateX(10px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
+.top-bar a { color: var(--jd-text-sub); padding: 0 8px; }
+.top-bar a:hover { color: var(--jd-red); }
+.top-bar .left { display: flex; align-items: center; gap: 4px; }
+.top-bar .right { display: flex; align-items: center; gap: 4px; }
 
-/* ---- Navigation ---- */
-.nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+/* ---- Header ---- */
+.header {
+  background: var(--jd-white);
 }
-.nav-inner {
-  max-width: 1200px; margin: 0 auto;
+.header-inner {
+  max-width: 1210px; margin: 0 auto;
   display: flex; align-items: center;
-  height: 52px; padding: 0 20px; gap: 16px;
+  height: 80px; padding: 0 15px; gap: 20px;
 }
-.nav-logo {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 700; color: var(--text);
-  letter-spacing: 1px; flex-shrink: 0;
+.header-logo {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
 }
-.nav-logo .mark {
-  width: 22px; height: 22px; border-radius: 6px;
-  background: var(--accent); display: flex;
+.header-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--jd-red); display: flex;
   align-items: center; justify-content: center;
-  color: #fff; font-size: 11px; font-weight: 800;
+  color: #fff; font-size: 16px; font-weight: 800;
 }
-.nav-search {
-  flex: 1; max-width: 320px; position: relative;
-}
-.nav-search input {
-  width: 100%; height: 36px;
-  padding: 0 14px 0 36px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--bg);
-  font-family: inherit; font-size: 13px;
-  color: var(--text); outline: none;
-  transition: all 0.2s;
-}
-.nav-search input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(44,62,80,0.06);
-}
-.nav-search input::placeholder { color: var(--text-light); }
-.nav-search .icon {
-  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-  font-size: 14px; color: var(--text-light); pointer-events: none;
+.header-logo .logo-text {
+  font-size: 22px; font-weight: 700; color: var(--jd-red);
+  letter-spacing: 1px;
 }
 
-.nav-links {
-  display: flex; align-items: center; gap: 2px; margin-left: auto; flex-shrink: 0;
+.header-search {
+  flex: 1; max-width: 550px; position: relative;
+  display: flex;
 }
-.nav-links a {
-  padding: 6px 12px; font-size: 12px; font-weight: 500;
-  color: var(--text-sub); border-radius: 6px;
-  transition: all 0.2s;
+.header-search input {
+  flex: 1; height: 40px; padding: 0 14px;
+  border: 2px solid var(--jd-red); border-right: none;
+  border-radius: 4px 0 0 4px;
+  font-size: 13px; font-family: inherit;
+  color: var(--jd-text); outline: none; background: var(--jd-white);
 }
-.nav-links a:hover { background: var(--accent-bg); color: var(--accent); }
-.nav-links .admin-link { color: var(--accent); font-weight: 600; font-size: 12px; background: var(--accent-bg); }
-.nav-links .user-name { font-size: 12px; color: var(--text-sub); padding: 0 4px; }
+.header-search input::placeholder { color: #ccc; }
+.header-search button {
+  width: 80px; height: 40px; border: none;
+  background: var(--jd-red); color: #fff;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  border-radius: 0 4px 4px 0; font-family: inherit;
+  transition: background 0.2s;
+}
+.header-search button:hover { background: var(--jd-red-hover); }
 
-/* ---- Category Bar ---- */
-.cat-bar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto; white-space: nowrap;
-  scrollbar-width: none;
+.header-links {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
 }
-.cat-bar::-webkit-scrollbar { display: none; }
-.cat-bar-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 20px;
-  display: flex; gap: 0;
+.header-links a {
+  padding: 6px 12px; font-size: 12px; color: var(--jd-text-sub);
+  white-space: nowrap;
 }
-.cat-bar a {
+.header-links a:hover { color: var(--jd-red); }
+.header-links .cart-link { color: var(--jd-red); font-weight: 600; }
+
+/* ---- Nav Bar ---- */
+.nav-bar {
+  background: var(--jd-red); color: #fff;
+}
+.nav-bar-inner {
+  max-width: 1210px; margin: 0 auto;
+  display: flex; align-items: center;
+  height: 40px;
+}
+.nav-bar .all-cat {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 20px; height: 100%;
+  background: var(--jd-red-hover);
+  font-size: 14px; font-weight: 700; color: #fff;
+  cursor: default; width: 190px; flex-shrink: 0;
+}
+.nav-bar .nav-items {
+  display: flex; align-items: center; gap: 2px;
+  padding: 0 10px; overflow-x: auto; flex: 1;
+}
+.nav-bar .nav-items a {
   display: inline-flex; align-items: center;
-  padding: 10px 18px; font-size: 13px; font-weight: 500;
-  color: var(--text-sub); text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
+  padding: 0 16px; height: 40px;
+  font-size: 13px; color: #fff; font-weight: 500;
+  transition: background 0.2s;
 }
-.cat-bar a:hover { color: var(--text); }
-.cat-bar a.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+.nav-bar .nav-items a:hover { background: rgba(255,255,255,0.15); }
+.nav-bar .nav-items a.active { background: rgba(255,255,255,0.12); font-weight: 700; }
 
-/* ---- Hero (home only) ---- */
-.hero {
-  background: var(--surface);
-  padding: 40px 20px 36px;
-  text-align: center;
-  border-bottom: 1px solid var(--line);
+/* ---- Banner ---- */
+.banner {
+  max-width: 1210px; margin: 10px auto 0;
+  display: flex; gap: 10px; padding: 0 15px;
 }
-.hero h1 {
-  font-size: 22px; font-weight: 700; color: var(--text);
-  letter-spacing: 1px; margin-bottom: 6px;
+.banner-main {
+  flex: 1; height: 280px; border-radius: 4px;
+  overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #e4393c, #c1272d);
+  display: flex; align-items: center; justify-content: center;
 }
-.hero h1 .hl { color: var(--accent); }
-.hero p {
-  font-size: 13px; color: var(--text-sub);
-  letter-spacing: 2px; margin-bottom: 14px;
+.banner-main .banner-text {
+  color: #fff; text-align: center;
 }
-.hero .tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 20px;
-  background: var(--accent-bg); color: var(--accent);
-  border-radius: 20px; font-size: 12px; font-weight: 500;
+.banner-main .banner-text h2 {
+  font-size: 32px; font-weight: 700; letter-spacing: 3px;
+  margin-bottom: 10px;
 }
+.banner-main .banner-text p {
+  font-size: 16px; opacity: 0.85;
+}
+.banner-side {
+  width: 230px; flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.banner-side .banner-card {
+  flex: 1; border-radius: 4px;
+  background: var(--jd-white);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px; border: 1px solid var(--jd-line);
+}
+.banner-side .banner-card .b-icon { font-size: 28px; }
+.banner-side .banner-card .b-label { font-size: 13px; font-weight: 600; color: var(--jd-text); }
+.banner-side .banner-card .b-desc { font-size: 11px; color: var(--jd-text-light); }
 
 /* ---- Main Content ---- */
 .main {
-  max-width: 1200px; margin: 0 auto;
-  padding: 0 20px 48px; flex: 1; width: 100%;
+  max-width: 1210px; margin: 14px auto 30px;
+  padding: 0 15px; flex: 1; width: 100%;
 }
 
-/* ---- Three-Column Layout ---- */
-.shop-layout {
-  display: flex; gap: 20px; align-items: flex-start;
-  margin-top: 24px;
+/* ---- Section Title ---- */
+.sec-title {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 14px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--jd-red);
 }
-
-.shop-sidebar {
-  width: 250px; flex-shrink: 0;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  overflow: hidden;
+.sec-title .bar {
+  width: 4px; height: 20px; background: var(--jd-red); border-radius: 2px;
 }
+.sec-title h2 { font-size: 18px; font-weight: 700; color: var(--jd-text); }
+.sec-title .sub { font-size: 12px; color: var(--jd-text-light); margin-left: auto; }
+.sec-title .sub a { color: var(--jd-text-light); }
+.sec-title .sub a:hover { color: var(--jd-red); }
 
-.sidebar-title {
-  display: flex; align-items: center; gap: 6px;
-  padding: 14px 16px 10px;
-  font-size: 13px; font-weight: 600; color: var(--text);
-  border-bottom: 1px solid var(--line); letter-spacing: 0.5px;
-}
-.sidebar-title .icon { font-size: 14px; }
-
-.side-card-list { padding: 6px 12px 10px; }
-
-.side-card {
-  display: flex; gap: 10px; padding: 10px 0;
-  border-bottom: 1px solid #f0f2f5;
-}
-.side-card:last-child { border-bottom: none; }
-
-.side-card-img {
-  width: 64px; height: 64px; flex-shrink: 0;
-  border-radius: 6px; overflow: hidden; background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-}
-.side-card-img img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.3s;
-}
-.side-card-img:hover img { transform: scale(1.06); }
-
-.side-card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-
-.side-card-name {
-  font-size: 12px; font-weight: 500; color: var(--text);
-  line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  transition: color 0.2s;
-}
-.side-card-name:hover { color: var(--accent); }
-
-.side-card-tag {
-  font-size: 10px; color: var(--text-light);
-  background: var(--bg); padding: 1px 8px; border-radius: 10px;
-  display: inline-block; align-self: flex-start;
-}
-
-.side-price { display: flex; align-items: baseline; gap: 4px; margin-top: auto; }
-.side-price .cur { font-size: 15px; font-weight: 700; color: var(--accent); }
-.side-price .cur.discount { color: #dc2626; }
-.side-price .old { font-size: 10px; color: #c0c4cc; text-decoration: line-through; }
-
-/* Center */
-.shop-center { flex: 1; min-width: 0; }
-
-.center-header {
-  display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px;
-}
-.center-header h2 { font-size: 16px; font-weight: 600; color: var(--text); }
-.center-header .count { font-size: 12px; color: var(--text-light); }
-
-/* ---- Product Cards ---- */
+/* ---- Product Grid ---- */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .card {
-  background: var(--surface);
-  border-radius: var(--radius-lg);
+  background: var(--jd-white);
+  border-radius: 4px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  transition: all 0.25s;
+  transition: all 0.2s;
+  position: relative;
 }
 .card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: #d0d5dd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
 }
-.card:hover .card-img img { transform: scale(1.05); }
 
 .card-img {
   position: relative;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
+  background: #fafafa;
 }
+.card-img a { display: block; }
 .card-img img {
-  width: 100%; height: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  transition: transform 0.4s;
+  transition: transform 0.3s;
 }
+.card:hover .card-img img { transform: scale(1.03); }
 
-.img-fallback { display: none; font-size: 36px; color: #c0c4cc; }
+.img-fallback { display: none; }
 
 .card-badge {
-  position: absolute; top: 8px; left: 8px;
-  padding: 3px 10px;
-  border-radius: 10px;
-  font-size: 10px; font-weight: 600; z-index: 2;
-  letter-spacing: 0.3px;
+  position: absolute; top: 6px; left: 6px;
+  padding: 2px 8px; border-radius: 2px;
+  font-size: 11px; font-weight: 700; z-index: 2;
 }
-.card-badge.hot { background: rgba(44,62,80,0.1); color: var(--accent); }
-.card-badge.new { background: rgba(5,150,101,0.1); color: #059669; }
-.card-badge.off { background: rgba(220,38,38,0.08); color: #dc2626; right: 8px; left: auto; }
+.card-badge.hot { background: var(--jd-red); color: #fff; }
+.card-badge.new { background: #00a65a; color: #fff; }
+.card-badge.off { background: #f0883a; color: #fff; right: 6px; left: auto; }
 
-.card-info { padding: 12px 14px 14px; }
+.card-info { padding: 10px 12px 14px; }
 
 .card-name {
-  display: block; font-size: 14px; font-weight: 500; color: var(--text);
-  line-height: 1.4; margin-bottom: 3px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  transition: color 0.2s;
+  display: block; font-size: 12px; font-weight: 400; color: var(--jd-text);
+  line-height: 1.5; margin-bottom: 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 36px;
 }
-.card-name:hover { color: var(--accent); }
+.card-name:hover { color: var(--jd-red); }
+
+.card-price {
+  display: flex; align-items: baseline; gap: 6px;
+  margin-bottom: 8px;
+}
+.card-price .cur { font-size: 20px; font-weight: 700; color: var(--jd-price); }
+.card-price .cur .unit { font-size: 13px; font-weight: 500; }
+.card-price .old { font-size: 12px; color: var(--jd-text-light); text-decoration: line-through; }
 
 .card-tag {
-  display: inline-block; font-size: 10px; color: var(--text-light);
-  margin-bottom: 6px; background: var(--bg);
-  padding: 1px 8px; border-radius: 10px;
+  display: inline-block; font-size: 10px; color: var(--jd-red);
+  border: 1px solid var(--jd-red); padding: 1px 6px; border-radius: 2px;
+  margin-right: 4px;
 }
 
-.price-row {
-  display: flex; align-items: baseline; gap: 6px;
-  margin-bottom: 8px; flex-wrap: wrap;
+.card-btn {
+  display: block; width: 100%; height: 32px; line-height: 32px;
+  text-align: center; font-size: 12px; font-weight: 500;
+  background: #f7f7f7; color: var(--jd-text-sub);
+  border: 1px solid var(--jd-line); border-radius: 3px;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.2s; text-decoration: none;
 }
-.price-current { font-size: 18px; font-weight: 700; color: var(--accent); }
-.price-current .unit { font-size: 12px; font-weight: 500; }
-.price-old { font-size: 12px; color: #c0c4cc; text-decoration: line-through; }
-
-.btn-primary {
-  display: block; width: 100%; height: 40px; line-height: 40px;
-  text-align: center;
-  background: var(--accent); color: #fff;
-  border: none; border-radius: 6px;
-  font-family: inherit; font-size: 13px; font-weight: 500;
-  cursor: pointer; text-decoration: none;
-  transition: all 0.2s;
-}
-.btn-primary:hover { background: var(--accent-hover); }
-.btn-primary:active { transform: scale(0.97); }
-
-.btn-detail {
-  display: block; text-align: center; margin-top: 4px;
-  font-size: 11px; color: var(--text-light);
-  transition: color 0.2s; padding: 3px 0;
-}
-.btn-detail:hover { color: var(--accent); }
+.card-btn:hover { background: var(--jd-red); color: #fff; border-color: var(--jd-red); }
+.card-btn:active { transform: scale(0.97); }
 
 /* ---- Filter Tabs ---- */
 .filter-tabs {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--jd-line); padding-bottom: 10px;
 }
 .filter-tabs a {
-  display: inline-block; padding: 6px 16px;
-  font-size: 13px; font-weight: 500; color: var(--text-sub);
-  border-radius: 16px; background: var(--surface);
-  border: 1px solid var(--line); transition: all 0.2s;
+  display: inline-block; padding: 5px 16px;
+  font-size: 12px; color: var(--jd-text-sub);
+  border-radius: 3px; transition: all 0.2s;
 }
-.filter-tabs a:hover { border-color: var(--accent); color: var(--accent); }
-.filter-tabs a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.filter-tabs a:hover { color: var(--jd-red); }
+.filter-tabs a.active { background: var(--jd-red); color: #fff; }
 
 /* ---- Empty State ---- */
-.empty-state { text-align: center; padding: 60px 20px; color: var(--text-light); }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--jd-text-light); }
 .empty-state .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.3; }
 .empty-state p { font-size: 13px; }
 
 /* ---- Footer ---- */
 .footer {
-  background: var(--surface); color: var(--text-light);
+  background: #fafafa; color: var(--jd-text-light);
   text-align: center; padding: 28px 20px 24px;
-  font-size: 12px; border-top: 1px solid var(--line); margin-top: auto;
+  font-size: 12px; border-top: 1px solid var(--jd-line); margin-top: auto;
 }
 .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 10px; flex-wrap: wrap; }
-.footer-links a { color: var(--text-light); transition: color 0.2s; font-size: 12px; }
-.footer-links a:hover { color: var(--accent); }
+.footer-links a { color: var(--jd-text-light); }
+.footer-links a:hover { color: var(--jd-red); }
 .footer-copy { color: #b0b4b8; font-size: 11px; }
 
 /* ---- Responsive ---- */
 @media (max-width: 1100px) {
-  .shop-layout { flex-direction: column; }
-  .shop-sidebar { width: 100%; }
-  .side-card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .banner-side { display: none; }
 }
-@media (max-width: 768px) {
-  .nav-inner { padding: 0 12px; gap: 8px; }
-  .nav-search { max-width: 150px; }
-  .nav-search input { height: 32px; font-size: 12px; }
-  .hero { padding: 28px 16px 24px; }
-  .hero h1 { font-size: 18px; }
-  .main { padding: 0 12px 32px; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .header-links .cart-link { display: none; }
 }
-@media (max-width: 480px) {
-  .product-grid { grid-template-columns: 1fr; }
-  .nav-search { max-width: 120px; }
+@media (max-width: 600px) {
+  .header-inner { height: 60px; }
+  .header-logo .logo-text { font-size: 18px; }
+  .header-search input { height: 34px; font-size: 12px; }
+  .header-search button { width: 60px; height: 34px; font-size: 13px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .banner { display: none; }
+  .nav-bar .all-cat { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- ===== Navigation ===== -->
-<div class="nav">
-  <div class="nav-inner">
-    <a href="/shop" class="nav-logo"><span class="mark">W</span> WZZ严选</a>
-    <form class="nav-search" action="/shop" method="get">
-      <span class="icon">🔍</span>
-      <input type="text" name="keyword" placeholder="搜索商品..." th:value="${keyword}" />
-    </form>
-    <div class="nav-links">
+<!-- ===== Top Bar ===== -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="left">
+      <span>嗨！欢迎来到CX百货商城</span>
+      <span sec:authentication="principal.username" th:remove="tag">
+        <a href="/login" th:href="@{/login}">请登录</a>
+      </span>
+      <a href="/register">免费注册</a>
+    </div>
+    <div class="right">
       <a href="/order/my">我的订单</a>
-      <span class="user-name" sec:authentication="principal.username">用户</span>
-      <a sec:authorize="hasRole('ROLE_admin')" href="/" class="admin-link">管理</a>
+      <a sec:authorize="hasRole('ROLE_admin')" href="/">管理后台</a>
       <a href="/logout">退出</a>
     </div>
   </div>
 </div>
 
-<!-- ===== Category Bar ===== -->
-<div class="cat-bar">
-  <div class="cat-bar-inner">
-    <a th:href="@{/shop(catId=0)}"
-       th:class="${((currentCatId == null) or (currentCatId == 0)) ? 'active' : ''}"
-       href="/shop">全部</a>
-    <a th:each="cat : ${categories}"
-       th:href="@{/shop(catId=${cat.id})}" th:text="${cat.name}"
-       th:class="${(currentCatId != null and currentCatId == cat.id) ? 'active' : ''}"
-       href="/shop">分类</a>
+<!-- ===== Header ===== -->
+<div class="header">
+  <div class="header-inner">
+    <a href="/shop" class="header-logo">
+      <span class="logo-icon">C</span>
+      <span class="logo-text">CX百货</span>
+    </a>
+    <form class="header-search" action="/shop" method="get">
+      <input type="text" name="keyword" placeholder="搜索商品、品牌..." th:value="${keyword}" />
+      <button type="submit">搜索</button>
+    </form>
+    <div class="header-links">
+      <a href="/order/my" class="cart-link">🛒 我的订单</a>
+      <span class="user-name" sec:authentication="principal.username">用户</span>
+    </div>
   </div>
 </div>
 
-<!-- ===== Hero ===== -->
+<!-- ===== Nav Bar ===== -->
+<div class="nav-bar">
+  <div class="nav-bar-inner">
+    <div class="all-cat">☰ 全部分类</div>
+    <div class="nav-items">
+      <a th:href="@{/shop(catId=0)}"
+         th:class="${((currentCatId == null) or (currentCatId == 0)) ? 'active' : ''}"
+         href="/shop">首页</a>
+      <a th:each="cat : ${categories}"
+         th:href="@{/shop(catId=${cat.id})}" th:text="${cat.name}"
+         th:class="${(currentCatId != null and currentCatId == cat.id) ? 'active' : ''}"
+         href="/shop">分类</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Home Page ===== -->
 <th:block th:if="${((currentCatId == null) or (currentCatId == 0)) and (keyword == null)}">
-  <div class="hero">
-    <h1><span class="hl">WZZ严选</span> · 发现好物</h1>
-    <p>品质甄选 · 极速配送 · 正品保障</p>
-    <span class="tag">✦ 限时特惠 · 精选好货</span>
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-main">
+      <div class="banner-text">
+        <h2>CX百货</h2>
+        <p>品质甄选 · 正品保障 · 极速配送</p>
+      </div>
+    </div>
+    <div class="banner-side">
+      <div class="banner-card" th:if="${hotProducts != null and !hotProducts.isEmpty()}">
+        <div class="b-icon">🔥</div>
+        <div class="b-label">精品推荐</div>
+        <div class="b-desc" th:text="${hotProducts.size()} + '件好物'">好物推荐</div>
+      </div>
+      <div class="banner-card" th:if="${discountProducts != null and !discountProducts.isEmpty()}">
+        <div class="b-icon">💰</div>
+        <div class="b-label">限时特惠</div>
+        <div class="b-desc" th:text="${discountProducts.size()} + '件打折'">折扣商品</div>
+      </div>
+    </div>
   </div>
 
   <div class="main">
-    <div class="shop-layout">
 
-      <!-- LEFT: Hot Products -->
-      <th:block th:if="${hotProducts != null and !hotProducts.isEmpty()}">
-        <aside class="shop-sidebar">
-          <div class="sidebar-title"><span class="icon">✦</span> 精品推荐</div>
-          <div class="side-card-list">
-            <div class="side-card" th:each="p : ${hotProducts}">
-              <a th:href="@{/product/detail/{id}(id=${p.id})}" class="side-card-img">
-                <img th:src="${p.photoUrl}" th:alt="${p.name}"
-                     onerror="this.style.display='none';this.parentElement.style.background='#e8eaed';" />
-              </a>
-              <div class="side-card-info">
-                <a class="side-card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品</a>
-                <span class="side-card-tag" th:text="${p.catName}">分类</span>
-                <div class="side-price">
-                  <span class="cur">¥<span th:text="${p.discount != null and p.discount < 1.0 ? p.displayPrice : p.price}">0</span></span>
-                  <span class="old" th:if="${p.discount != null and p.discount < 1.0}" th:text="'¥'+${p.price}">¥0</span>
-                </div>
-              </div>
-            </div>
+    <!-- Hot Products -->
+    <th:block th:if="${hotProducts != null and !hotProducts.isEmpty()}">
+      <div class="sec-title">
+        <span class="bar"></span>
+        <h2>精品推荐</h2>
+        <span class="sub">热卖好物 大家都在买</span>
+      </div>
+      <div class="product-grid">
+        <div class="card" th:each="p : ${hotProducts}">
+          <div class="card-img">
+            <a th:href="@{/product/detail/{id}(id=${p.id})}">
+              <img th:src="${p.photoUrl}" th:alt="${p.name}"
+                   onerror="this.style.display='none';this.parentElement.querySelector('.img-fallback').style.display='flex';" />
+            </a>
+            <div class="img-fallback">📦</div>
+            <span class="card-badge hot">推荐</span>
           </div>
-        </aside>
-      </th:block>
-
-      <!-- CENTER: All Products -->
-      <div class="shop-center">
-        <div class="center-header">
-          <h2>全部商品</h2>
-          <span class="count" th:text="'共 ' + ${#lists.size(products)} + ' 件'">共 0 件</span>
-        </div>
-        <div class="product-grid">
-          <div class="card" th:each="p : ${products}">
-            <div class="card-img">
-              <a th:href="@{/product/detail/{id}(id=${p.id})}">
-                <img th:src="${p.photoUrl}" th:alt="${p.name}"
-                     onerror="this.style.display='none';this.closest('.card-img').querySelector('.img-fallback').style.display='flex';" />
-              </a>
-              <div class="img-fallback">📦</div>
-              <th:block th:if="${p.isHot != null and p.isHot == 1}"><span class="card-badge hot">推荐</span></th:block>
-              <th:block th:if="${p.isNew != null and p.isNew == 1}"><span class="card-badge new">NEW</span></th:block>
-              <th:block th:if="${p.discount != null and p.discount < 1.0}"><span class="card-badge off">特惠</span></th:block>
+          <div class="card-info">
+            <a class="card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品名称</a>
+            <div class="card-price">
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.discount != null and p.discount < 1.0 ? p.displayPrice : p.price}">0</span></span>
+              <span class="old" th:if="${p.discount != null and p.discount < 1.0}" th:text="'¥'+${p.price}">¥0</span>
             </div>
-            <div class="card-info">
-              <a class="card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品名称</a>
+            <div>
               <span class="card-tag" th:text="${p.catName}">分类</span>
-              <div class="price-row">
-                <th:block th:if="${p.discount != null and p.discount < 1.0}">
-                  <span class="price-current"><span class="unit">¥</span><span th:text="${p.displayPrice}">85</span></span>
-                  <span class="price-old" th:text="'¥'+${p.price}">¥100</span>
-                </th:block>
-                <th:block th:unless="${p.discount != null and p.discount < 1.0}">
-                  <span class="price-current"><span class="unit">¥</span><span th:text="${p.price}">0</span></span>
-                </th:block>
-              </div>
-              <a class="btn-primary" th:href="@{/checkout(id=${p.id})}">立即购买</a>
-              <a class="btn-detail" th:href="@{/product/detail/{id}(id=${p.id})}">查看详情</a>
+              <span class="card-tag" th:if="${p.isNew != null and p.isNew == 1}" style="border-color:#00a65a;color:#00a65a;">新品</span>
             </div>
           </div>
         </div>
       </div>
+    </th:block>
 
-      <!-- RIGHT: Discount Products -->
-      <th:block th:if="${discountProducts != null and !discountProducts.isEmpty()}">
-        <aside class="shop-sidebar">
-          <div class="sidebar-title"><span class="icon">%</span> 限时折扣</div>
-          <div class="side-card-list">
-            <div class="side-card" th:each="p : ${discountProducts}">
-              <a th:href="@{/product/detail/{id}(id=${p.id})}" class="side-card-img">
-                <img th:src="${p.photoUrl}" th:alt="${p.name}"
-                     onerror="this.style.display='none';this.parentElement.style.background='#e8eaed';" />
-              </a>
-              <div class="side-card-info">
-                <a class="side-card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品</a>
-                <span class="side-card-tag" th:text="${p.catName}">分类</span>
-                <div class="side-price">
-                  <span class="cur discount">¥<span th:text="${p.displayPrice}">0</span></span>
-                  <span class="old" th:text="'¥'+${p.price}">¥0</span>
-                </div>
-              </div>
+    <!-- Discount Products -->
+    <th:block th:if="${discountProducts != null and !discountProducts.isEmpty()}">
+      <div class="sec-title">
+        <span class="bar"></span>
+        <h2>限时特惠</h2>
+        <span class="sub">限时折扣 抢购中</span>
+      </div>
+      <div class="product-grid">
+        <div class="card" th:each="p : ${discountProducts}">
+          <div class="card-img">
+            <a th:href="@{/product/detail/{id}(id=${p.id})}">
+              <img th:src="${p.photoUrl}" th:alt="${p.name}"
+                   onerror="this.style.display='none';this.parentElement.querySelector('.img-fallback').style.display='flex';" />
+            </a>
+            <div class="img-fallback">📦</div>
+            <span class="card-badge off">特惠</span>
+          </div>
+          <div class="card-info">
+            <a class="card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品名称</a>
+            <div class="card-price">
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.displayPrice}">0</span></span>
+              <span class="old" th:text="'¥'+${p.price}">¥0</span>
+            </div>
+            <div>
+              <span class="card-tag" th:text="${p.catName}">分类</span>
             </div>
           </div>
-        </aside>
-      </th:block>
+        </div>
+      </div>
+    </th:block>
 
+    <!-- All Products -->
+    <div class="sec-title">
+      <span class="bar"></span>
+      <h2>全部商品</h2>
+      <span class="sub" th:text="'共 ' + ${#lists.size(products)} + ' 件商品'">全部商品</span>
     </div>
+    <div class="product-grid">
+      <div class="card" th:each="p : ${products}">
+        <div class="card-img">
+          <a th:href="@{/product/detail/{id}(id=${p.id})}">
+            <img th:src="${p.photoUrl}" th:alt="${p.name}"
+                 onerror="this.style.display='none';this.closest('.card-img').querySelector('.img-fallback').style.display='flex';" />
+          </a>
+          <div class="img-fallback">📦</div>
+          <th:block th:if="${p.isHot != null and p.isHot == 1}"><span class="card-badge hot">推荐</span></th:block>
+          <th:block th:if="${p.isNew != null and p.isNew == 1}"><span class="card-badge new">NEW</span></th:block>
+          <th:block th:if="${p.discount != null and p.discount < 1.0}"><span class="card-badge off">特惠</span></th:block>
+        </div>
+        <div class="card-info">
+          <a class="card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品名称</a>
+          <div class="card-price">
+            <th:block th:if="${p.discount != null and p.discount < 1.0}">
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.displayPrice}">85</span></span>
+              <span class="old" th:text="'¥'+${p.price}">¥100</span>
+            </th:block>
+            <th:block th:unless="${p.discount != null and p.discount < 1.0}">
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.price}">0</span></span>
+            </th:block>
+          </div>
+          <div>
+            <span class="card-tag" th:text="${p.catName}">分类</span>
+            <th:block th:if="${p.isNew != null and p.isNew == 1}"><span class="card-tag" style="border-color:#00a65a;color:#00a65a;">新品</span></th:block>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </th:block>
 
 <!-- ===== Filtered Results ===== -->
 <th:block th:if="${((currentCatId != null) and (currentCatId > 0)) or (keyword != null)}">
-  <div class="main" style="padding-top: 24px;">
-    <div class="center-header" style="margin-top:0;">
-      <h2>商品筛选</h2>
-      <span class="count" th:if="${keyword != null}" th:text="'“'+${keyword}+'”的搜索结果'"></span>
-    </div>
+  <div class="main" style="padding-top: 20px;">
     <div class="filter-tabs" th:if="${categories != null and !categories.isEmpty()}">
       <a th:href="@{/shop(catId=0)}"
          th:class="${((currentCatId == null) or (currentCatId == 0)) ? 'active' : ''}"
@@ -522,6 +511,10 @@ img { display: block; max-width: 100%; }
          th:href="@{/shop(catId=${cat.id})}" th:text="${cat.name}"
          th:class="${(currentCatId != null and currentCatId == cat.id) ? 'active' : ''}"
          href="/shop">分类</a>
+    </div>
+    <div style="margin-bottom:12px;">
+      <span style="font-size:14px;font-weight:600;color:#333;" th:if="${keyword != null}" th:text="'“'+${keyword}+'”的搜索结果'"></span>
+      <span style="font-size:12px;color:#999;margin-left:8px;" th:text="'共 ' + ${#lists.size(products)} + ' 件'">共 0 件</span>
     </div>
     <div class="product-grid" th:if="${products != null and !products.isEmpty()}">
       <div class="card" th:each="p : ${products}">
@@ -537,18 +530,19 @@ img { display: block; max-width: 100%; }
         </div>
         <div class="card-info">
           <a class="card-name" th:href="@{/product/detail/{id}(id=${p.id})}" th:text="${p.name}">商品名称</a>
-          <span class="card-tag" th:text="${p.catName}">分类</span>
-          <div class="price-row">
+          <div class="card-price">
             <th:block th:if="${p.discount != null and p.discount < 1.0}">
-              <span class="price-current"><span class="unit">¥</span><span th:text="${p.displayPrice}">85</span></span>
-              <span class="price-old" th:text="'¥'+${p.price}">¥100</span>
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.displayPrice}">85</span></span>
+              <span class="old" th:text="'¥'+${p.price}">¥100</span>
             </th:block>
             <th:block th:unless="${p.discount != null and p.discount < 1.0}">
-              <span class="price-current"><span class="unit">¥</span><span th:text="${p.price}">0</span></span>
+              <span class="cur"><span class="unit">¥</span><span th:text="${p.price}">0</span></span>
             </th:block>
           </div>
-          <a class="btn-primary" th:href="@{/checkout(id=${p.id})}">立即购买</a>
-          <a class="btn-detail" th:href="@{/product/detail/{id}(id=${p.id})}">查看详情</a>
+          <div>
+            <span class="card-tag" th:text="${p.catName}">分类</span>
+            <th:block th:if="${p.isNew != null and p.isNew == 1}"><span class="card-tag" style="border-color:#00a65a;color:#00a65a;">新品</span></th:block>
+          </div>
         </div>
       </div>
     </div>
@@ -568,7 +562,7 @@ img { display: block; max-width: 100%; }
     <a href="/info?section=delivery">配送说明</a>
     <a href="/info?section=contact">联系我们</a>
   </div>
-  <div class="footer-copy">&copy; 2026 WZZ严选</div>
+  <div class="footer-copy">&copy; 2026 CX百货商城 版权所有</div>
 </div>
 
 </body>

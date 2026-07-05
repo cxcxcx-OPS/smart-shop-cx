@@ -1,33 +1,30 @@
-# ===== Maven =====
-target/
-*.class
-*.jar
-*.war
-*.zip
-*.tar.gz
-*.rar
-
-# ===== IDE =====
+# IntelliJ IDEA
 .idea/
 *.iml
 *.iws
 *.ipr
-.settings/
-.project
-.classpath
-.vscode/
+out/
 
-# ===== OS =====
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+*.jar
+*.war
+*.ear
+
+# Compiled files
+*.class
+
+# Logs
+*.log
+
+# OS files
 .DS_Store
 Thumbs.db
-*.swp
-*.swo
-*~
 
-# ===== Logs =====
-*.log
-logs/
-
-# ===== Misc =====
-*.tmp
-*.bak
+# Application config
+application-prd.yml

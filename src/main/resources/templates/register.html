@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>注册 - WZZ</title>
+<title>注册 - CX百货</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif; background: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
@@ -39,7 +39,7 @@ body { font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-ser
 <div class="card">
   <div class="card-header">
     <h2>注册新账号</h2>
-    <p>创建您的 WZZ 账户</p>
+    <p>创建您的 CX百货 账户</p>
   </div>
 
   <div th:if="${error != null}" class="alert alert-error">
@@ -59,16 +59,6 @@ body { font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-ser
     <div class="form-group">
       <label>密码 <span style="color:#e60012;">*</span></label>
       <input type="password" name="password" placeholder="请输入密码" required autocomplete="new-password" />
-    </div>
-
-    <div class="form-group">
-      <label>邮箱 <span class="optional">(可选)</span></label>
-      <input type="email" name="email" placeholder="请输入邮箱地址" autocomplete="email" />
-    </div>
-
-    <div class="form-group">
-      <label>手机号 <span class="optional">(可选)</span></label>
-      <input type="text" name="phone" placeholder="请输入手机号码" autocomplete="tel" />
     </div>
 
     <button type="submit" class="btn-primary">注 册</button>

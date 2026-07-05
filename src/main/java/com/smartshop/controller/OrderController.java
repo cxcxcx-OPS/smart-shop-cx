@@ -85,25 +85,6 @@ public class OrderController {
         return "order/detail";
     }
 
-    @GetMapping("/manage")
-    public String manage(Model model) {
-        List<Order> orders = orderMapper.findAll();
-        for (Order order : orders) {
-            User u = userMapper.findById(order.getUserId());
-            List<OrderItem> items = orderMapper.findItemsByOrderId(order.getId());
-            model.addAttribute("user_" + order.getId(), u);
-            model.addAttribute("items_" + order.getId(), items);
-        }
-        model.addAttribute("orders", orders);
-        return "order/manage";
-    }
-
-    @GetMapping("/updateStatus")
-    public String updateStatus(@RequestParam Integer id, @RequestParam String status) {
-        orderMapper.updateStatus(id, status);
-        return "redirect:/order/manage";
-    }
-
     /** 用户确认收货 */
     @PostMapping("/confirmReceipt")
     public String confirmReceipt(@RequestParam Integer id, Principal principal) {
@@ -135,25 +116,5 @@ public class OrderController {
             orderMapper.updateReturnReason(id, reason);
         }
         return "redirect:/order/my";
-    }
-
-    /** Admin处理退货：同意/拒绝 */
-    @GetMapping("/handleReturn")
-    public String handleReturn(@RequestParam Integer id,
-                               @RequestParam String action,
-                               @RequestParam(defaultValue = "") String reply) {
-        Order order = orderMapper.findById(id);
-        if (order != null && "退货中".equals(order.getStatus())) {
-            if ("approve".equals(action)) {
-                orderMapper.updateStatus(id, "已退货");
-                if (!reply.isEmpty()) {
-                    orderMapper.updateReturnReply(id, reply);
-                }
-            } else if ("reject".equals(action)) {
-                orderMapper.updateStatus(id, "拒绝退货");
-                orderMapper.updateReturnReply(id, reply.isEmpty() ? "退货申请未通过" : reply);
-            }
-        }
-        return "redirect:/order/manage";
     }
 }
